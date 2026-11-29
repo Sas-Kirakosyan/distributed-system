@@ -90,5 +90,3 @@ func run() error {
 	defer cancel()
 	return srv.Shutdown(shutdownCtx)
 }
-
-// for branch protetction commit

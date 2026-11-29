@@ -8,7 +8,7 @@ on:
 
 jobs:
   go:
-    name: Go vet & test (order-service)
+    name: Go vet, lint & test (order-service)
     runs-on: ubuntu-latest
 
     defaults:
@@ -27,5 +27,23 @@ jobs:
       - name: Vet
         run: go vet ./...
 
+      - name: Lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: latest
+          working-directory: order-service
+
       - name: Test
         run: go test ./...
+
+  docker:
+    name: Build Docker image (order-service)
+    needs: go
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Build Docker image
+        run: docker build -t order-service ./order-service

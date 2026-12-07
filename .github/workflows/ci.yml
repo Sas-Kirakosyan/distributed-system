@@ -80,7 +80,7 @@ jobs:
         run: docker compose down --volumes --remove-orphans
 
   docker:
-    name: Build, scan & publish (order-service)
+    name: Build Docker image (order-service)
     needs: [go, smoke]
     runs-on: ubuntu-latest
 

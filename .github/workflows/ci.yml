@@ -41,9 +41,13 @@ jobs:
         run: go test ./...
 
   docker:
-    name: Build Docker image (order-service)
-    needs: go
+    name: Build, scan & publish (order-service)
+    needs: [go, smoke]
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout repository
@@ -57,7 +61,6 @@ jobs:
         with:
           context: ./order-service
           load: true
-          push: false
           tags: order-service:${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
@@ -70,6 +73,20 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: "1"
+
+      - name: Log in to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push image to GHCR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          docker tag order-service:${{ github.sha }} ghcr.io/sas-kirakosyan/order-service:${{ github.sha }}
+          docker push ghcr.io/sas-kirakosyan/order-service:${{ github.sha }}
 
   smoke:
     name: Integration smoke test (order-service)

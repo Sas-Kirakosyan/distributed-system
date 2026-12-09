@@ -26,12 +26,12 @@ The real work is everything around it: **build it, ship it, run it, watch it, fi
 
 I want a job as a **Cloud engineer** or a **DevOps engineer**. Many companies mix these two jobs. This plan prepares me for both.
 
-| | DevOps engineer | Cloud engineer |
-|---|---|---|
-| **Main question** | How does code reach users safely and quickly? | How do we build a cloud platform that is safe, reliable and not too expensive? |
-| **Main work** | CI/CD, containers, monitoring, deploys | networks, IAM, managed services, high availability, cost |
-| **Steps with the most practice** | 1, 2, 5, 6, 8 | 3, 4, 5, 5b, 7 |
-| **Both need** | Linux, networking, AWS, Terraform, security, finding and fixing problems | same |
+|                                  | DevOps engineer                                                          | Cloud engineer                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| **Main question**                | How does code reach users safely and quickly?                            | How do we build a cloud platform that is safe, reliable and not too expensive? |
+| **Main work**                    | CI/CD, containers, monitoring, deploys                                   | networks, IAM, managed services, high availability, cost                       |
+| **Steps with the most practice** | 1, 2, 5, 6, 8                                                            | 3, 4, 5, 5b, 7                                                                 |
+| **Both need**                    | Linux, networking, AWS, Terraform, security, finding and fixing problems | same                                                                           |
 
 ---
 
@@ -39,33 +39,33 @@ I want a job as a **Cloud engineer** or a **DevOps engineer**. Many companies mi
 
 **Concept first, tool second.** Tools change. Concepts stay.
 
-| Area | Concept (must remember) | Tools we use (can change) | Steps |
-|---|---|---|---|
-| **Linux** | files, permissions, users, processes, ports, services, logs | bash, ssh, systemd, journalctl, cron | all steps (most in 1 and 3) |
-| **Containers** | pack an app with everything it needs; a container is a Linux process | Docker, Compose | 1 |
-| **CI** | every push is tested and built by a machine, not by hand | GitHub Actions | 2 |
-| **Cloud** | rent servers, networks and managed services; pay per hour | AWS (IAM, EC2, VPC, ECR, RDS, CloudWatch) | 3, 5 |
-| **High availability** | no single point of failure; broken servers are replaced by themselves; backups are tested | AWS load balancer (ALB), Auto Scaling, RDS backups | 5b |
-| **Infrastructure as Code (IaC)** | infra is written in files, reviewed in git, and rebuilt with one command | Terraform | 4 and after |
-| **CD** | deploys are automatic, repeatable, and easy to roll back | GitHub Actions + AWS | 5 |
-| **Security** | least privilege, no secrets in code, short-lived credentials | IAM roles, OIDC, SSM (Parameter Store, Run Command) | 3–5 |
-| **Observability** | metrics, logs, alerts: see the problem before users tell you | Prometheus, Grafana, CloudWatch, k6 | 6 |
-| **Distributed systems** | services fail separately; async messages; idempotency | SQS (Kafka is the same idea) | 7 |
-| **Orchestration** | you describe the wanted state; the system keeps it by itself | Kubernetes, Helm | 8 |
+| Area                             | Concept (must remember)                                                                   | Tools we use (can change)                           | Steps                       |
+| -------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------- |
+| **Linux**                        | files, permissions, users, processes, ports, services, logs                               | bash, ssh, systemd, journalctl, cron                | all steps (most in 1 and 3) |
+| **Containers**                   | pack an app with everything it needs; a container is a Linux process                      | Docker, Compose                                     | 1                           |
+| **CI**                           | every push is tested and built by a machine, not by hand                                  | GitHub Actions                                      | 2                           |
+| **Cloud**                        | rent servers, networks and managed services; pay per hour                                 | AWS (IAM, EC2, VPC, ECR, RDS, CloudWatch)           | 3, 5                        |
+| **High availability**            | no single point of failure; broken servers are replaced by themselves; backups are tested | AWS load balancer (ALB), Auto Scaling, RDS backups  | 5b                          |
+| **Infrastructure as Code (IaC)** | infra is written in files, reviewed in git, and rebuilt with one command                  | Terraform                                           | 4 and after                 |
+| **CD**                           | deploys are automatic, repeatable, and easy to roll back                                  | GitHub Actions + AWS                                | 5                           |
+| **Security**                     | least privilege, no secrets in code, short-lived credentials                              | IAM roles, OIDC, SSM (Parameter Store, Run Command) | 3–5                         |
+| **Observability**                | metrics, logs, alerts: see the problem before users tell you                              | Prometheus, Grafana, CloudWatch, k6                 | 6                           |
+| **Distributed systems**          | services fail separately; async messages; idempotency                                     | SQS (Kafka is the same idea)                        | 7                           |
+| **Orchestration**                | you describe the wanted state; the system keeps it by itself                              | Kubernetes, Helm                                    | 8                           |
 
 ---
 
 ## Working agreement (who does what)
 
-| Part | Who | How |
-|---|---|---|
-| **Go application code + Go tests** | Claude | Writes it and explains it. I read and understand every line. |
-| **Linux work, bash scripts** | **Me** | Claude gives me the task + hints, never the full answer. |
-| **Dockerfiles, Compose, SQL scripts, env config** | **Me** | Same: task + hints. |
-| **GitHub Actions, AWS, Terraform** | **Me** | Same: task + hints. |
-| **Prometheus / Grafana / k6 / Kubernetes / Helm config** | **Me** | Same: task + hints. |
-| **Running experiments** | **Me** | I break things and write down what I saw. |
-| **Review & verification** | Claude | Reviews what I push or paste (code, configs, terminal output) and tells me what's wrong — and why. |
+| Part                                                     | Who    | How                                                                                                |
+| -------------------------------------------------------- | ------ | -------------------------------------------------------------------------------------------------- |
+| **Go application code + Go tests**                       | Claude | Writes it and explains it. I read and understand every line.                                       |
+| **Linux work, bash scripts**                             | **Me** | Claude gives me the task + hints, never the full answer.                                           |
+| **Dockerfiles, Compose, SQL scripts, env config**        | **Me** | Same: task + hints.                                                                                |
+| **GitHub Actions, AWS, Terraform**                       | **Me** | Same: task + hints.                                                                                |
+| **Prometheus / Grafana / k6 / Kubernetes / Helm config** | **Me** | Same: task + hints.                                                                                |
+| **Running experiments**                                  | **Me** | I break things and write down what I saw.                                                          |
+| **Review & verification**                                | Claude | Reviews what I push or paste (code, configs, terminal output) and tells me what's wrong — and why. |
 
 Tasks marked 👤 are mine. Tasks marked 🤖 are Claude's. 🐧 = Linux practice.
 
@@ -79,6 +79,7 @@ Real servers run Linux. Every command I type there is practice.
 These notes become my interview stories ("tell me about a time something broke").
 
 📚 **Docs:**
+
 - [docs/database.md](docs/database.md) — how the service connects to Postgres (no ORM, connection pool, login, security)
 
 ---
@@ -88,6 +89,7 @@ These notes become my interview stories ("tell me about a time something broke")
 The cloud costs **real money**. A forgotten server costs money **every hour**, even when nobody uses it.
 
 **Before I create anything in AWS:**
+
 - [ ] Turn on **MFA** for the root user. Never use the root user for daily work.
 - [ ] Create an admin user for myself (IAM Identity Center or an IAM user) and use only that.
 - [ ] Create a **budget alert** in AWS Budgets (for example $10/month) that sends me an email.
@@ -95,6 +97,7 @@ The cloud costs **real money**. A forgotten server costs money **every hour**, e
 - [ ] Check what my account gets for free. AWS changed its free tier in 2025, so read the current rules.
 
 **Rules for every session:**
+
 - End every session with **nothing running**. After Step 4 this is one command: `terraform destroy`.
 - Use the smallest sizes (for example `t3.micro` or `t4g.micro`).
 - Watch out for things that cost money even when idle:
@@ -127,9 +130,9 @@ The cloud costs **real money**. A forgotten server costs money **every hour**, e
 - [x] Permissions: what does `rwxr-xr-x` mean? Use `chmod +x`. Why must a container not run as `root`?
 - [x] Pipes: `docker compose logs order-service | grep -i error | wc -l`. What does each part do?
 - [x] Look inside a container: `docker exec -it <postgres-container> bash`, then `ps aux` and `cat /etc/os-release`.
-  How many processes do you see? Why so few?
+      How many processes do you see? Why so few?
 - [x] Write my first bash script `scripts/smoke-test.sh`: it calls `/health`, creates an order, reads it back,
-  and **exits with code 1** if something fails. (I use this script again in CI and after every deploy.)
+      and **exits with code 1** if something fails. (I use this script again in CI and after every deploy.)
 
 **Experiments:**
 
@@ -154,13 +157,13 @@ where container data lives (volumes); what an exit code is and why scripts need 
 
 - [x] Push the repo to GitHub.
 - [x] 🤖 A few Go tests (`go test ./...`).
-- [ ] GitHub Actions workflow on every push and pull request: `go vet`, `go test`, lint, `docker build`.
-- [ ] Cache Go modules and Docker layers, so the pipeline is fast.
-- [ ] On push to `main`: push the image to GitHub Container Registry (GHCR).
-  Tag it with the **git commit SHA**, not only `latest`.
-- [ ] Scan the image for known security problems (for example with Trivy).
-- [ ] Start Compose inside CI and run `scripts/smoke-test.sh` (an integration test).
-- [ ] Branch protection: nobody can merge to `main` if CI is red.
+- [x] GitHub Actions workflow on every push and pull request: `go vet`, `go test`, lint, `docker build`.
+- [x] Cache Go modules and Docker layers, so the pipeline is fast.
+- [x] On push to `main`: push the image to GitHub Container Registry (GHCR).
+      Tag it with the **git commit SHA**, not only `latest`.
+- [x] Scan the image for known security problems (for example with Trivy).
+- [x] Start Compose inside CI and run `scripts/smoke-test.sh` (an integration test).
+- [x] Branch protection: nobody can merge to `main` if CI is red.
 
 **Experiments:**
 
@@ -187,7 +190,7 @@ Doing it by hand first shows me what Terraform does for me.
 
 - [ ] Install the AWS CLI and log in. `aws sts get-caller-identity` shows my user.
 - [ ] Learn the network words: region, availability zone (AZ), VPC, subnet (public / private), internet gateway,
-  route table, security group. (The default VPC is OK for this step.)
+      route table, security group. (The default VPC is OK for this step.)
 - [ ] Launch one small EC2 instance (Ubuntu). Security group: port 22 (SSH) and 8080 **only from my IP**.
 - [ ] Connect with SSH and a key pair. Why does the key need `chmod 400`?
 - [ ] 🐧 On the server: `apt update && apt upgrade`, install Docker, add my user to the `docker` group.
@@ -200,7 +203,7 @@ Doing it by hand first shows me what Terraform does for me.
 **Experiments:**
 
 - [ ] Remove the 8080 rule from the security group. What does `curl` do now?
-  Compare "connection refused" and "timeout". Which one is a firewall, and which one is "nobody listens"?
+      Compare "connection refused" and "timeout". Which one is a firewall, and which one is "nobody listens"?
 - [ ] `sudo systemctl stop docker`. What happens to the app? What does `journalctl` show?
 - [ ] Stop and start the instance (not reboot). Is the public IP the same? Why?
 
@@ -245,15 +248,15 @@ All of this is in **Terraform**, not clicked by hand.
 
 - [ ] **ECR:** a private image registry in AWS. CI pushes images there.
 - [ ] **RDS Postgres** instead of the Postgres container. Smallest size, in the **private** subnets from Step 4.
-  Only the app's security group can reach port 5432. Connect with `sslmode=require`.
+      Only the app's security group can reach port 5432. Connect with `sslmode=require`.
 - [ ] The DB password lives in **SSM Parameter Store** (SecureString). Not in code, not in git, not in Terraform files.
 - [ ] The password must also stay out of the **Terraform state** (for example, use a write-only password field). Open the state file and check.
 - [ ] The EC2 server gets an **IAM role**, so it can pull images, read the secret and receive SSM commands. No access keys on the server.
 - [ ] App logs go to **CloudWatch Logs**.
 - [ ] **CD:** on push to `main`, GitHub Actions deploys the new image.
-  It logs in to AWS with **OIDC** — no long-lived AWS keys in GitHub.
+      It logs in to AWS with **OIDC** — no long-lived AWS keys in GitHub.
 - [ ] GitHub's machines cannot reach ports 22 or 8080, because these are open only to my IP. So CD talks to the server with
-  **SSM Run Command**, which runs commands on the server with no open port.
+      **SSM Run Command**, which runs commands on the server with no open port.
 - [ ] Deploy flow: build → push to ECR → update the server with SSM → run `smoke-test.sh` on the server with SSM → if it fails, **roll back** to the last good tag.
 
 **Experiments:**
@@ -261,7 +264,7 @@ All of this is in **Terraform**, not clicked by hand.
 - [ ] Deploy a broken version (for example `/health` returns 500). Does the pipeline stop it? Does the rollback work?
 - [ ] Run `curl` in a loop during a deploy. How many requests fail? (This is the **downtime**.)
 - [ ] Rotate the database password by hand in SSM and RDS. Watch the app logs. Do old connections still work?
-  Do new ones fail? What do I need to do so the app uses the new password? (Expect it to break first — that is the lesson.)
+      Do new ones fail? What do I need to do so the app uses the new password? (Expect it to break first — that is the lesson.)
 
 **Done when I can explain:** self-managed vs managed (who does backups and updates?);
 IAM role vs access keys; what OIDC gives us; why CD uses SSM and not SSH; why the DB is in a private subnet; how my rollback works;
@@ -285,7 +288,7 @@ All of this is in **Terraform**. A load balancer costs money every hour, so I ru
 - [ ] An **Auto Scaling group** with a launch template: at least 2 servers, in two AZs. New servers set themselves up with `user_data`.
 - [ ] Deploy by replacing the servers little by little (instance refresh).
 - [ ] RDS automatic backups are on.
-- [ ] *Optional:* HTTPS with a free AWS certificate (ACM) and a domain name in Route 53. (A domain costs money each year.)
+- [ ] _Optional:_ HTTPS with a free AWS certificate (ACM) and a domain name in Route 53. (A domain costs money each year.)
 
 **Experiments:**
 
@@ -311,7 +314,7 @@ why the app servers do not need public access; RTO and RPO (how fast I must reco
 - [ ] 🤖 Structured (JSON) logs. Search them with `jq` locally and with CloudWatch Logs Insights in AWS.
 - [ ] Prometheus + Grafana in local Compose; build one simple dashboard.
 - [ ] 🐧 A small `cron` script on the server: it calls `/health` and sends the result to CloudWatch as a custom metric.
-  (CloudWatch cannot call `/health` by itself. The EC2 role needs permission to send metrics.)
+      (CloudWatch cannot call `/health` by itself. The EC2 role needs permission to send metrics.)
 - [ ] A **CloudWatch alarm** on this metric sends me an email. It fires if the check fails or if no data comes.
 - [ ] Write a k6 script for `POST /orders`: ramp up, hold, ramp down.
 - [ ] Run it locally, find the first bottleneck, change one thing, run again, compare.
@@ -338,11 +341,11 @@ what a good alert is (it fires on things users feel); what the bottleneck was an
 - [ ] Sync version: stop Payment Service. What happens to new orders?
 - [ ] Async version: stop Payment Service, create 10 orders, start it again. What happens? Compare.
 - [ ] Make Payment Service crash after the payment but before it deletes the message. Is the order paid twice?
-  Fix it: make the consumer **idempotent**.
+      Fix it: make the consumer **idempotent**.
 - [ ] Send a "bad" message that always fails. Watch it go to the DLQ. Fix the bug, then move the message back
-  to the main queue with **SQS redrive**.
+      to the main queue with **SQS redrive**.
 - [ ] Save an order, then make sending the message fail. The order exists, but no message was sent.
-  (This is the **dual-write problem**.)
+      (This is the **dual-write problem**.)
 
 **Done when I can explain:** sync vs async trade-offs; why timeouts are mandatory; at-least-once delivery
 and why duplicates happen; idempotency; what a DLQ is for; the dual-write problem (and that the outbox pattern fixes it).
@@ -360,12 +363,12 @@ SQS and Kafka use the same ideas — I can explain the differences in simple wor
 - [ ] Deployments + Services for both services. ConfigMaps and Secrets for config.
 - [ ] 🤖 A simple way to make the probes fail for the experiments.
 - [ ] Readiness probe on `/health` (checks the database). Liveness probe on `/live` from Step 5b (does not).
-  Why? If liveness checks the database, a database outage restarts every Pod, and restarting does not fix the database.
+      Why? If liveness checks the database, a database outage restarts every Pod, and restarting does not fix the database.
 - [ ] Resource requests and limits.
 - [ ] Rolling update, then `kubectl rollout undo`.
 - [ ] Scale Payment Service to 3 replicas.
 - [ ] Package the app as a **Helm** chart.
-- [ ] *Optional:* create EKS with Terraform, deploy, look around for one session, then **destroy it the same day** (it costs money every hour).
+- [ ] _Optional:_ create EKS with Terraform, deploy, look around for one session, then **destroy it the same day** (it costs money every hour).
 
 **Experiments:**
 

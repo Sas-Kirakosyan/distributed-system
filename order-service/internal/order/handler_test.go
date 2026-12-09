@@ -61,7 +61,7 @@ func TestGet_InvalidID(t *testing.T) {
 
 			router.ServeHTTP(w, req)
 
-			if w.Code != http.StatusTeapot {
+			if w.Code != http.StatusBadRequest {
 				t.Errorf("status = %d, want %d", w.Code, http.StatusBadRequest)
 			}
 		})

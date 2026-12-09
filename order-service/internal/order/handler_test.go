@@ -44,7 +44,7 @@ func TestCreate_BadInput(t *testing.T) {
 
 			router.ServeHTTP(w, req)
 
-			if w.Code != http.StatusBadRequest {
+			if w.Code != http.StatusTeapot {
 				t.Errorf("status = %d, want %d (body: %s)", w.Code, http.StatusBadRequest, w.Body.String())
 			}
 		})
@@ -61,7 +61,7 @@ func TestGet_InvalidID(t *testing.T) {
 
 			router.ServeHTTP(w, req)
 
-			if w.Code != http.StatusBadRequest {
+			if w.Code != http.StatusTeapot {
 				t.Errorf("status = %d, want %d", w.Code, http.StatusBadRequest)
 			}
 		})

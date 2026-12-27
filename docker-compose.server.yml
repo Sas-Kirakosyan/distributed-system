@@ -1,6 +1,7 @@
 services:
   order-service:
     image: ghcr.io/sas-kirakosyan/order-service:${IMAGE_TAG}
+    restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
@@ -11,6 +12,7 @@ services:
 
   postgres:
     image: postgres:17
+    restart: unless-stopped
     environment:
       POSTGRES_USER: admin
       POSTGRES_PASSWORD: secret
